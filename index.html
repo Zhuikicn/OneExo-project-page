@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OneExo · Humanoid Loco-Manipulation with Exocentric Imagination</title>
+  <meta name="description" content="OneExo learns generalizable humanoid loco-manipulation from one manipulation-only demonstration per task using a shared digital twin.">
+  <meta name="theme-color" content="#2e2e2c">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="method-view.css?v=16">
+  <script src="assets/trials.js?v=16" defer></script>
+  <script src="page.js?v=16" defer></script>
+  <script src="method-view.js?v=16" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#overview">Skip to overview</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="OneExo home">
+        <span class="wordmark">One<span>Exo</span></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#overview" data-nav="overview">Overview</a>
+        <a href="#method" data-nav="method">Method</a>
+        <a href="#simulation" data-nav="simulation">Simulation</a>
+        <a href="#real-world" data-nav="real-world">Real-World</a>
+        <a href="#generalization" data-nav="generalization">Generalization</a>
+        <a class="nav-cta" href="https://arxiv.org/abs/2612.10940" target="_blank" rel="noopener noreferrer">Paper <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <video id="hero-video" poster="assets/hero.jpg" muted loop playsinline preload="metadata" aria-label="Simulated and physical Unitree G1 approach and kick a ball">
+          <source src="assets/hero.mp4" type="video/mp4">
+        </video>
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="video-controls">
+        <button id="motion" type="button" class="video-toggle" aria-label="Pause kick sequence">Pause</button>
+      </div>
+
+      <div class="hero-copy">
+        <div class="hero-wordmark" aria-hidden="true">One<span>Exo</span></div>
+
+        <h1 id="hero-title">From One Demonstration to Generalizable Humanoid<br class="desktop-br"> Loco-Manipulation with Exocentric Imagination</h1>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#overview">Watch overview <span aria-hidden="true">↓</span></a>
+          <a class="button button-quiet" href="#real-world">Real-world transfer <span aria-hidden="true">↓</span></a>
+          <a class="button button-quiet" href="https://arxiv.org/abs/2612.10940" target="_blank" rel="noopener noreferrer">Read paper <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="hero-authors" aria-label="Authors and affiliations">
+          <p class="author-list">
+            <span class="author-item">Xuhang Chen<sup>1,*</sup></span><i aria-hidden="true">·</i>
+            <span class="author-item">Yinghao Li<sup>1,2,*</sup></span><i aria-hidden="true">·</i>
+            <span class="author-item">Zhizhao Liang<sup>1</sup></span><i aria-hidden="true">·</i>
+            <span class="author-item">Yuanxiao Liu<sup>1</sup></span><br class="desktop-br">
+            <span class="author-item">Tianyu Li<sup>3</sup></span><i aria-hidden="true">·</i>
+            <span class="author-item">Dan Niu<sup>4</sup></span><i aria-hidden="true">·</i>
+            <span class="author-item">Yi-Lin Wei<sup>1,†</sup></span><i aria-hidden="true">·</i>
+            <span class="author-item">Wei-Shi Zheng<sup>1,2,†</sup></span>
+          </p>
+          <p class="affiliation-list">
+            <span><sup>1</sup> Sun Yat-sen University</span><i aria-hidden="true">·</i>
+            <span><sup>2</sup> Shenzhen Loop Area Institute</span><i aria-hidden="true">·</i>
+            <span><sup>3</sup> Fudan University</span><i aria-hidden="true">·</i>
+            <span><sup>4</sup> Southeast University</span>
+          </p>
+          <p class="author-notes">
+            <span>* Equal contribution</span><i aria-hidden="true">·</i>
+            <span>† Corresponding author</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview" class="section-pad surface-light overview-section">
+      <div class="overview-layout">
+        <div class="overview-copy">
+          <h2>Overview</h2>
+          <p class="premise-copy">Learning generalizable humanoid loco-manipulation is challenging because whole-body demonstrations are costly to collect and egocentric vision offers limited whole-body spatial context. OneExo addresses both challenges with a shared digital twin that expands a single manipulation-only demonstration per task into diverse trajectories and trains the policy to infer exocentric features from onboard vision and proprioception.</p>
+        </div>
+
+        <figure class="overview-video-frame">
+          <video class="main-video" controls playsinline preload="none" poster="assets/overview.jpg?v=13" aria-label="Narrated OneExo overview with open English captions">
+            <source src="assets/overview.mp4?v=18" type="video/mp4">
+          </video>
+        </figure>
+      </div>
+    </section>
+
+    <section id="method" class="section-pad surface-stone method-section">
+      <div class="method-heading">
+        <h2>Method</h2>
+        <button id="motion-method" type="button" class="pill-control">Pause animations</button>
+      </div>
+
+      <article class="mechanism spatial" data-mechanism="synthesis">
+        <div class="mechanism-copy">
+          <h3>Coarse-Fine Loco-Manipulation Synthesis</h3>
+          <p>In the digital twin, OneExo expands manipulation priors into diverse, complete loco-manipulation trajectories through coarse-fine synthesis.</p>
+        </div>
+        <figure>
+          <div class="trunk-strip" role="group" aria-label="Synthesized water-pouring trajectories in the digital twin">
+            <video src="assets/pour-trunk-01.mp4" poster="assets/pour-trunk-01.jpg" aria-label="Synthesized water-pouring trajectory 1" muted loop playsinline preload="none"></video>
+            <video src="assets/pour-trunk-08.mp4" poster="assets/pour-trunk-08.jpg" aria-label="Synthesized water-pouring trajectory 2" muted loop playsinline preload="none"></video>
+            <video src="assets/pour-trunk-06.mp4" poster="assets/pour-trunk-06.jpg" aria-label="Synthesized water-pouring trajectory 3" muted loop playsinline preload="none"></video>
+          </div>
+        </figure>
+      </article>
+
+      <article class="mechanism" data-mechanism="training">
+        <div class="mechanism-copy">
+          <h3>Body-Anchored Cross-View Alignment (BACA)</h3>
+          <p>We design a Cross-view Imaginator, where body queries aggregate egocentric features to predict a representation aligned with a visibility-aware exocentric target rendered from the digital twin.</p>
+        </div>
+        <figure>
+          <svg class="scene arch-svg" viewBox="0 0 680 332" role="img" aria-label="Egocentric view and rendered body pose both pass through the shared Vision Encoder to provide keys/values and queries to the Cross-View Imaginator, aligning predicted patch tokens with target tokens extracted by the same Vision Encoder from the masked exocentric view.">
+            <defs>
+              <pattern id="baca-dots" width="14" height="14" patternUnits="userSpaceOnUse">
+                <circle cx="1.5" cy="1.5" r="0.7" fill="#d8d9d4"/>
+              </pattern>
+              <filter id="soft-elev" x="-8%" y="-10%" width="116%" height="124%">
+                <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#2e2e2c" flood-opacity="0.06"/>
+              </filter>
+              <filter id="hero-elev" x="-10%" y="-12%" width="120%" height="130%">
+                <feDropShadow dx="0" dy="4" stdDeviation="5.5" flood-color="#2e2e2c" flood-opacity="0.10"/>
+              </filter>
+              <linearGradient id="enc-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f4f4f2"/>
+                <stop offset="100%" stop-color="#e7e7e3"/>
+              </linearGradient>
+              <linearGradient id="sa-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f7f7f5"/>
+                <stop offset="100%" stop-color="#ecece8"/>
+              </linearGradient>
+              <linearGradient id="imaginator-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fcfcfb"/>
+                <stop offset="100%" stop-color="#f3f2ee"/>
+              </linearGradient>
+              <linearGradient id="pred-token" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e7a12b"/>
+                <stop offset="100%" stop-color="#cc8214"/>
+              </linearGradient>
+              <linearGradient id="targ-token" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#696a65"/>
+                <stop offset="100%" stop-color="#4d4e4a"/>
+              </linearGradient>
+              <clipPath id="clip-imaginator">
+                <rect width="158" height="56" rx="8"/>
+              </clipPath>
+              <clipPath id="clip-baca">
+                <rect width="118" height="56" rx="8"/>
+              </clipPath>
+              <clipPath id="clip-vla">
+                <rect width="206" height="44" rx="7"/>
+              </clipPath>
+              <marker id="arr-slate" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto">
+                <path d="M0 0.5 L5.5 3 L0 5.5 Z" fill="#686964"/>
+              </marker>
+              <marker id="arr-gold" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto">
+                <path d="M0 0.5 L5.5 3 L0 5.5 Z" fill="#c98012"/>
+              </marker>
+              <marker id="arr-charcoal" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto">
+                <path d="M0 0.5 L5.5 3 L0 5.5 Z" fill="#5a5a57"/>
+              </marker>
+              <marker id="arr-warm" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto">
+                <path d="M0 0.5 L5.5 3 L0 5.5 Z" fill="#d96c2f"/>
+              </marker>
+            </defs>
+
+            <rect width="680" height="332" fill="#f8f8f6"/>
+            <rect x="8" y="8" width="664" height="316" rx="8" fill="url(#baca-dots)" opacity="0.6"/>
+
+            <!-- Neutral Editorial Zone Backdrops -->
+            <rect x="14" y="12" width="652" height="186" rx="9" fill="#fcfcfb" stroke="#d6d7d2"/>
+            <rect x="14" y="220" width="652" height="100" rx="9" fill="#efefec" fill-opacity="0.88" stroke="#c8c9c4" stroke-dasharray="4 3"/>
+
+            <!-- Row 1: Egocentric view -> Shared Vision Encoder -->
+            <g transform="translate(28, 24)" filter="url(#soft-elev)">
+              <rect width="96" height="58" rx="6" fill="#ffffff" stroke="#c6c7c2"/>
+              <image href="assets/input-ego.webp" x="3" y="3" width="90" height="52" preserveAspectRatio="xMidYMid slice"/>
+            </g>
+            <text x="76" y="96" class="arch-caption">Egocentric view</text>
+
+            <line x1="124" y1="53" x2="144" y2="53" class="wire" marker-end="url(#arr-slate)"/>
+            <g transform="translate(148, 35)" filter="url(#soft-elev)">
+              <rect x="2" y="2" width="108" height="36" rx="6" fill="#dcdcd7" stroke="#b7b8b4"/>
+              <rect width="108" height="36" rx="6" fill="url(#enc-grad)" stroke="#8e8f8a" stroke-width="1.25"/>
+              <text x="54" y="22" class="arch-node">Vision Encoder</text>
+            </g>
+
+            <!-- Row 2: Body pose -> Shared Vision Encoder (identical style & color) -->
+            <g transform="translate(28, 112)" filter="url(#soft-elev)">
+              <rect width="96" height="58" rx="6" fill="#ffffff" stroke="#c6c7c2"/>
+              <image href="assets/input-body.webp" x="3" y="3" width="90" height="52" preserveAspectRatio="xMidYMid slice"/>
+            </g>
+            <text x="76" y="184" class="arch-caption">Body pose</text>
+
+            <line x1="124" y1="141" x2="144" y2="141" class="wire" marker-end="url(#arr-slate)"/>
+            <g transform="translate(148, 123)" filter="url(#soft-elev)">
+              <rect x="2" y="2" width="108" height="36" rx="6" fill="#dcdcd7" stroke="#b7b8b4"/>
+              <rect width="108" height="36" rx="6" fill="url(#enc-grad)" stroke="#8e8f8a" stroke-width="1.25"/>
+              <text x="54" y="22" class="arch-node">Vision Encoder</text>
+            </g>
+
+            <!-- K, V and Q Streams into Single Cross-View Imaginator Box -->
+            <path d="M258 53 C278 53 276 84 292 84" class="wire" data-flow="0" marker-end="url(#arr-slate)"/>
+            <text x="275" y="45" text-anchor="middle" class="arch-math">K, V</text>
+
+            <path d="M258 141 C278 141 276 110 292 110" class="wire gold" data-flow="2" marker-end="url(#arr-gold)"/>
+            <text x="273" y="154" text-anchor="middle" class="arch-math gold">Q</text>
+
+            <!-- Single-Box Cross-View Imaginator (Editorial Surface + Signature Amber Bar) -->
+            <g transform="translate(296, 69)" filter="url(#hero-elev)">
+              <rect x="2.5" y="2.5" width="158" height="56" rx="8" fill="#dfdfd9" stroke="#b7b8b4"/>
+              <rect id="imaginator-box" width="158" height="56" rx="8" fill="url(#imaginator-grad)" stroke="#5a5a57" stroke-width="1.45"/>
+              <rect width="5" height="56" fill="#e7a12b" clip-path="url(#clip-imaginator)"/>
+              <text x="81" y="32" class="arch-module">Cross-View Imaginator</text>
+            </g>
+
+            <path d="M457 97 H480" class="wire gold" data-flow="4" marker-end="url(#arr-gold)"/>
+
+            <!-- Predicted Features Box -->
+            <g transform="translate(484, 56)" filter="url(#soft-elev)">
+              <rect width="170" height="82" rx="8" fill="#fcfcfb" stroke="#c6c7c2" stroke-width="1.25"/>
+              <text x="85" y="19" class="arch-caption">Predicted features</text>
+              <g transform="translate(18.5, 31)">
+                <rect class="patch pred" data-index="0" x="0" y="0" width="18" height="30" rx="3.5" fill="url(#pred-token)"/>
+                <rect class="patch pred" data-index="1" x="23" y="0" width="18" height="30" rx="3.5" fill="url(#pred-token)"/>
+                <rect class="patch pred" data-index="2" x="46" y="0" width="18" height="30" rx="3.5" fill="url(#pred-token)"/>
+                <rect class="patch pred" data-index="3" x="69" y="0" width="18" height="30" rx="3.5" fill="url(#pred-token)"/>
+                <rect class="patch pred" data-index="4" x="92" y="0" width="18" height="30" rx="3.5" fill="url(#pred-token)"/>
+                <rect class="patch pred" data-index="5" x="115" y="0" width="18" height="30" rx="3.5" fill="url(#pred-token)"/>
+              </g>
+            </g>
+
+            <!-- Row 3: Masked exocentric view -> Shared Vision Encoder (identical style & color) -->
+            <g transform="translate(28, 230)" filter="url(#soft-elev)">
+              <rect width="96" height="58" rx="6" fill="#ffffff" stroke="#c6c7c2"/>
+              <image href="assets/input-masked-exo.webp" x="3" y="3" width="90" height="52" preserveAspectRatio="xMidYMid slice"/>
+            </g>
+            <text x="76" y="303" class="arch-caption">Masked exocentric view</text>
+
+            <line x1="124" y1="259" x2="144" y2="259" class="wire charcoal" marker-end="url(#arr-charcoal)"/>
+            <g transform="translate(148, 241)" filter="url(#soft-elev)">
+              <rect x="2" y="2" width="108" height="36" rx="6" fill="#dcdcd7" stroke="#b7b8b4"/>
+              <rect width="108" height="36" rx="6" fill="url(#enc-grad)" stroke="#8e8f8a" stroke-width="1.25"/>
+              <text x="54" y="22" class="arch-node">Vision Encoder</text>
+            </g>
+            <path d="M258 259 H480" class="wire charcoal" data-flow="1" marker-end="url(#arr-charcoal)"/>
+
+            <!-- Target Features Box -->
+            <g transform="translate(484, 228)" filter="url(#soft-elev)">
+              <rect width="170" height="82" rx="8" fill="#fcfcfb" stroke="#c6c7c2" stroke-width="1.25"/>
+              <g transform="translate(18.5, 15)">
+                <rect class="patch target" data-index="0" x="0" y="0" width="18" height="30" rx="3.5" fill="url(#targ-token)"/>
+                <rect class="patch target" data-index="1" x="23" y="0" width="18" height="30" rx="3.5" fill="url(#targ-token)"/>
+                <rect class="patch target" data-index="2" x="46" y="0" width="18" height="30" rx="3.5" fill="url(#targ-token)"/>
+                <rect class="patch target" data-index="3" x="69" y="0" width="18" height="30" rx="3.5" fill="url(#targ-token)"/>
+                <rect class="patch target" data-index="4" x="92" y="0" width="18" height="30" rx="3.5" fill="url(#targ-token)"/>
+                <rect class="patch target" data-index="5" x="115" y="0" width="18" height="30" rx="3.5" fill="url(#targ-token)"/>
+              </g>
+              <text x="85" y="67" class="arch-caption">Target features</text>
+            </g>
+
+            <!-- Unobstructed Patch-wise Alignment Beams & Label -->
+            <g transform="translate(502.5, 0)">
+              <rect class="align-glow" data-glow="0" x="4" y="141" width="10" height="84" rx="5" fill="#e7a12b" opacity="0"/>
+              <rect class="align-glow" data-glow="1" x="27" y="141" width="10" height="84" rx="5" fill="#e7a12b" opacity="0"/>
+              <rect class="align-glow" data-glow="2" x="50" y="141" width="10" height="84" rx="5" fill="#e7a12b" opacity="0"/>
+              <rect class="align-glow" data-glow="3" x="73" y="141" width="10" height="84" rx="5" fill="#e7a12b" opacity="0"/>
+              <rect class="align-glow" data-glow="4" x="96" y="141" width="10" height="84" rx="5" fill="#e7a12b" opacity="0"/>
+              <rect class="align-glow" data-glow="5" x="119" y="141" width="10" height="84" rx="5" fill="#e7a12b" opacity="0"/>
+
+              <line x1="9" y1="142" x2="9" y2="225" class="pair" data-index="0"/>
+              <line x1="32" y1="142" x2="32" y2="225" class="pair" data-index="1"/>
+              <line x1="55" y1="142" x2="55" y2="225" class="pair" data-index="2"/>
+              <line x1="78" y1="142" x2="78" y2="225" class="pair" data-index="3"/>
+              <line x1="101" y1="142" x2="101" y2="225" class="pair" data-index="4"/>
+              <line x1="124" y1="142" x2="124" y2="225" class="pair" data-index="5"/>
+            </g>
+
+            <g transform="translate(360, 173)" filter="url(#soft-elev)">
+              <rect width="132" height="22" rx="11" fill="#fcfcfb" stroke="#b7b8b4" stroke-width="1.15"/>
+              <text x="66" y="14.5" text-anchor="middle" class="arch-align-pill">Patch-wise alignment</text>
+            </g>
+            <line x1="492" y1="184" x2="509" y2="184" stroke="#9e9f9a" stroke-width="1.1" stroke-dasharray="2 2"/>
+
+            <circle class="signal" r="3.5" data-signal="0"/>
+            <circle class="signal charcoal" r="3.5" data-signal="1"/>
+            <circle class="signal gold" r="3.5" data-signal="2"/>
+            <circle class="signal gold" r="3.5" data-signal="4"/>
+          </svg>
+          <figcaption>
+            <span class="swatch">Prediction</span>
+            <span class="swatch clay">Training target</span>
+          </figcaption>
+        </figure>
+      </article>
+
+      <article class="mechanism spatial" data-mechanism="deployment">
+        <div class="mechanism-copy">
+          <h3>BACA at Deployment</h3>
+          <p>At deployment, BACA augments the policy with exocentric features inferred from onboard vision and proprioception.</p>
+        </div>
+        <figure>
+          <div class="deploy-diagram">
+            <svg class="scene deploy-inputs" viewBox="0 0 492 252" role="img" aria-labelledby="deploy-title deploy-desc">
+              <title id="deploy-title">BACA at deployment</title>
+              <desc id="deploy-desc">Rendered body pose and onboard egocentric view both pass through the shared Vision Encoder. BACA's Cross-View Imaginator uses body tokens as queries and egocentric tokens as keys and values to infer exocentric features, which combine with egocentric features, language, and proprioception in the VLA policy.</desc>
+              <defs>
+                <marker id="deploy-tip" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto">
+                  <path d="M0 0.5 L5.5 3 L0 5.5 Z" fill="#686964"/>
+                </marker>
+              </defs>
+              <rect width="492" height="252" fill="#f8f8f6"/>
+              <rect x="6" y="6" width="480" height="240" rx="8" fill="#fcfcfb" stroke="#d6d7d2"/>
+
+              <!-- Row 1 (Top): Rendered Body Pose -> Vision Encoder -> Q -->
+              <g filter="url(#soft-elev)">
+                <rect x="14" y="24" width="84" height="50" rx="5" fill="#ffffff" stroke="#c6c7c2"/>
+                <image href="assets/input-body.webp" x="16.5" y="26.5" width="79" height="45" preserveAspectRatio="xMidYMid slice"/>
+              </g>
+              <text x="56" y="87" class="arch-caption">Body pose</text>
+
+              <line x1="98" y1="49" x2="114" y2="49" class="wire" marker-end="url(#arr-slate)"/>
+              <g transform="translate(118, 32)" filter="url(#soft-elev)">
+                <rect x="2" y="2" width="100" height="34" rx="6" fill="#dcdcd7" stroke="#b7b8b4"/>
+                <rect width="100" height="34" rx="6" fill="url(#enc-grad)" stroke="#8e8f8a" stroke-width="1.25"/>
+                <text x="50" y="21" class="arch-node">Vision Encoder</text>
+              </g>
+
+              <!-- Row 2 (Middle): Onboard Egocentric View -> Vision Encoder -> K,V & VLA Policy (Zero Crossing!) -->
+              <g filter="url(#soft-elev)">
+                <rect x="14" y="100" width="84" height="50" rx="5" fill="#ffffff" stroke="#c6c7c2"/>
+                <image href="assets/input-ego.webp" x="16.5" y="102.5" width="79" height="45" preserveAspectRatio="xMidYMid slice"/>
+              </g>
+              <text x="56" y="163" class="arch-caption">Egocentric view</text>
+
+              <line x1="98" y1="125" x2="114" y2="125" class="wire" marker-end="url(#arr-slate)"/>
+              <g transform="translate(118, 108)" filter="url(#soft-elev)">
+                <rect x="2" y="2" width="100" height="34" rx="6" fill="#dcdcd7" stroke="#b7b8b4"/>
+                <rect width="100" height="34" rx="6" fill="url(#enc-grad)" stroke="#8e8f8a" stroke-width="1.25"/>
+                <text x="50" y="21" class="arch-node">Vision Encoder</text>
+              </g>
+
+              <!-- Row 3 (Bottom): Language + Proprioception -->
+              <g filter="url(#soft-elev)">
+                <rect x="14" y="184" width="96" height="44" rx="6" fill="url(#sa-grad)" stroke="#b7b8b4" stroke-width="1.2"/>
+                <text x="62" y="203" class="arch-node">Language</text>
+                <text x="62" y="217" class="deploy-sub">+ Proprioception</text>
+              </g>
+
+              <!-- Uncrossed Streams: Top Q -> BACA; Middle K,V -> BACA & straight down -> VLA Policy -->
+              <path class="wire gold" d="M218 49 C238 49 238 75 254 75" data-deploy-flow="1" marker-end="url(#arr-gold)"/>
+              <text x="238" y="42" text-anchor="middle" class="arch-math gold">Q</text>
+
+              <path class="wire" d="M218 125 H229 C242 125 242 101 254 101" data-deploy-flow="0" marker-end="url(#arr-slate)"/>
+              <circle cx="229" cy="125" r="2.5" fill="#686964"/>
+              <text x="244" y="135" text-anchor="middle" class="arch-math">K, V</text>
+
+              <path class="wire" d="M229 125 V196 H254" marker-end="url(#deploy-tip)"/>
+
+              <!-- Single-Box BACA (Cross-View Imaginator) Card -->
+              <g transform="translate(258, 60)" filter="url(#hero-elev)">
+                <rect x="2.5" y="2.5" width="118" height="56" rx="8" fill="#dfdfd9" stroke="#b7b8b4"/>
+                <rect width="118" height="56" rx="8" fill="url(#imaginator-grad)" stroke="#5a5a57" stroke-width="1.45"/>
+                <rect width="4.5" height="56" fill="#e7a12b" clip-path="url(#clip-baca)"/>
+                <text x="61" y="26" class="arch-module">BACA</text>
+                <text x="61" y="41" class="deploy-sub">Cross-View Imaginator</text>
+              </g>
+
+              <!-- Inferred Exocentric Features -->
+              <path class="wire gold" d="M379 88 H396" marker-end="url(#arr-gold)"/>
+              <text x="438" y="65" class="deploy-sub">Exocentric features</text>
+              <g transform="translate(400, 75)" filter="url(#soft-elev)">
+                <rect class="patch inferred" data-feature="0" x="0" y="0" width="12.5" height="26" rx="3" fill="url(#pred-token)"/>
+                <rect class="patch inferred" data-feature="1" x="16" y="0" width="12.5" height="26" rx="3" fill="url(#pred-token)"/>
+                <rect class="patch inferred" data-feature="2" x="32" y="0" width="12.5" height="26" rx="3" fill="url(#pred-token)"/>
+                <rect class="patch inferred" data-feature="3" x="48" y="0" width="12.5" height="26" rx="3" fill="url(#pred-token)"/>
+                <rect class="patch inferred" data-feature="4" x="64" y="0" width="12.5" height="26" rx="3" fill="url(#pred-token)"/>
+              </g>
+
+              <!-- Policy Fusion -> Robot Action -->
+              <path class="wire gold" d="M439 106 V180" data-deploy-flow="2" marker-end="url(#arr-gold)"/>
+              <path class="wire" d="M110 212 H254" marker-end="url(#deploy-tip)"/>
+
+              <g transform="translate(258, 184)" filter="url(#soft-elev)">
+                <rect x="2" y="2" width="206" height="44" rx="7" fill="#dfdfd9" stroke="#b7b8b4"/>
+                <rect width="206" height="44" rx="7" fill="url(#imaginator-grad)" stroke="#5a5a57" stroke-width="1.35"/>
+                <rect width="4" height="44" fill="#5a5a57" clip-path="url(#clip-vla)"/>
+                <text x="105" y="26" class="arch-module" text-anchor="middle">VLA Policy</text>
+              </g>
+
+              <path class="wire warm" d="M466 206 H486" marker-end="url(#arr-warm)"/>
+              <circle class="signal" r="3.3" data-deploy-signal="0"/>
+              <circle class="signal gold" r="3.3" data-deploy-signal="1"/>
+              <circle class="signal gold" r="3.3" data-deploy-signal="2"/>
+            </svg>
+            <div class="deploy-real">
+              <strong>Robot action</strong>
+              <video muted playsinline loop preload="none" poster="assets/task-water.jpg" src="assets/task-water.mp4" aria-label="Unitree G1 performing water pouring"></video>
+            </div>
+          </div>
+        </figure>
+      </article>
+    </section>
+
+    <section id="simulation" class="section-pad surface-light">
+      <div class="section-head">
+        <h2>BACA in simulation</h2>
+        <p class="lede">Policies integrated with BACA consistently achieve higher success rates across all four tasks.</p>
+      </div>
+
+      <div class="sim-layout">
+        <div class="sim-pairs">
+          <article class="pair-card">
+            <div class="pair-header">
+              <h3>Pick and place</h3>
+              <button type="button" aria-label="Play comparison: Pick and place">Play pair</button>
+            </div>
+            <div class="pair-videos">
+              <figure>
+                <video muted playsinline preload="none" aria-label="Pick and place, Without BACA" src="assets/sim-pick-base.mp4?v=17" poster="assets/sim-pick-base.jpg"></video>
+                <figcaption><span>Without BACA</span><em class="sim-outcome fail">Fail</em></figcaption>
+              </figure>
+              <figure>
+                <video muted playsinline preload="none" aria-label="Pick and place, With BACA" src="assets/sim-pick-baca.mp4?v=17" poster="assets/sim-pick-baca.jpg"></video>
+                <figcaption><span>With BACA</span><em class="sim-outcome success">Success</em></figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="pair-card">
+            <div class="pair-header">
+              <h3>Water pouring</h3>
+              <button type="button" aria-label="Play comparison: Water pouring">Play pair</button>
+            </div>
+            <div class="pair-videos">
+              <figure>
+                <video muted playsinline preload="none" aria-label="Water pouring, Without BACA" src="assets/sim-water-base.mp4?v=17" poster="assets/sim-water-base.jpg"></video>
+                <figcaption><span>Without BACA</span><em class="sim-outcome fail">Fail</em></figcaption>
+              </figure>
+              <figure>
+                <video muted playsinline preload="none" aria-label="Water pouring, With BACA" src="assets/sim-water-baca.mp4?v=17" poster="assets/sim-water-baca.jpg"></video>
+                <figcaption><span>With BACA</span><em class="sim-outcome success">Success</em></figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="pair-card">
+            <div class="pair-header">
+              <h3>Trash throwing</h3>
+              <button type="button" aria-label="Play comparison: Trash throwing">Play pair</button>
+            </div>
+            <div class="pair-videos">
+              <figure>
+                <video muted playsinline preload="none" aria-label="Trash throwing, Without BACA" src="assets/sim-trash-base.mp4?v=17" poster="assets/sim-trash-base.jpg"></video>
+                <figcaption><span>Without BACA</span><em class="sim-outcome fail">Fail</em></figcaption>
+              </figure>
+              <figure>
+                <video muted playsinline preload="none" aria-label="Trash throwing, With BACA" src="assets/sim-trash-baca.mp4?v=17" poster="assets/sim-trash-baca.jpg"></video>
+                <figcaption><span>With BACA</span><em class="sim-outcome success">Success</em></figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="pair-card">
+            <div class="pair-header">
+              <h3>Ball kicking</h3>
+              <button type="button" aria-label="Play comparison: Ball kicking">Play pair</button>
+            </div>
+            <div class="pair-videos">
+              <figure>
+                <video muted playsinline preload="none" aria-label="Ball kicking, Without BACA" src="assets/sim-kick-base.mp4?v=17" poster="assets/sim-kick-base.jpg"></video>
+                <figcaption><span>Without BACA</span><em class="sim-outcome fail">Fail</em></figcaption>
+              </figure>
+              <figure>
+                <video muted playsinline preload="none" aria-label="Ball kicking, With BACA" src="assets/sim-kick-baca.mp4?v=17" poster="assets/sim-kick-baca.jpg"></video>
+                <figcaption><span>With BACA</span><em class="sim-outcome success">Success</em></figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+
+        <aside class="sim-chart" aria-label="Simulation success rate benchmark">
+          <div class="sim-chart-top">
+            <h3>Simulation success rate</h3>
+            <div class="sim-models" role="group" aria-label="Policy backbone">
+              <button type="button" data-model="gr" aria-pressed="true">GR00T</button>
+              <button type="button" data-model="psi" aria-pressed="false">Ψ₀</button>
+            </div>
+          </div>
+
+          <div class="sim-summary-box">
+            <div class="sim-summary-stat">
+              <span class="stat-label">Mean (<span id="sim-backbone-label">GR00T</span>)</span>
+              <div class="stat-values">
+                <span class="stat-base" id="sim-mean-base">74.50%</span>
+                <span class="stat-arrow" aria-hidden="true">→</span>
+                <strong class="stat-with" id="sim-mean-with">80.63%</strong>
+                <em class="stat-delta" id="sim-mean-delta">+6.13%</em>
+              </div>
+            </div>
+            <div class="sim-key" aria-hidden="true">
+              <span class="key-base">Without BACA</span>
+              <span class="key-with">With BACA</span>
+            </div>
+          </div>
+
+          <div id="sim-bars" class="sim-metric-list" role="region" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="real-world" class="section-pad surface-dark demo-section">
+      <div class="section-head">
+        <h2>Zero-shot real-world transfer</h2>
+        <p class="lede lede-dark">Trained exclusively on synthetic trajectories, GR00T-N1.7 transfers zero-shot to a physical Unitree G1. Select a task to explore four autonomous runs.</p>
+      </div>
+
+      <div class="task-switch" role="group" aria-label="Select a task">
+        <button type="button" data-task="water" aria-pressed="true" aria-controls="task-gallery">Water pouring</button>
+        <button type="button" data-task="pick" aria-pressed="false" aria-controls="task-gallery">Pick and place</button>
+        <button type="button" data-task="trash" aria-pressed="false" aria-controls="task-gallery">Trash throwing</button>
+        <button type="button" data-task="kick" aria-pressed="false" aria-controls="task-gallery">Ball kicking</button>
+      </div>
+
+      <div class="evidence-grid">
+        <div id="task-gallery" class="clip-grid" aria-label="Task videos"></div>
+
+        <aside class="task-evidence">
+          <div class="task-focus-card">
+            <h3 id="task-name">Water pouring</h3>
+            <p id="task-description"></p>
+
+            <div class="measure">
+              <div class="measure-head">
+                <h4>Real-world success</h4>
+                <span class="evidence-note">20 trials per policy</span>
+              </div>
+              <div id="task-bars"></div>
+            </div>
+          </div>
+
+          <div class="hardware-matrix" aria-label="All tasks hardware success summary">
+            <div id="hardware-overview-rows" class="matrix-rows"></div>
+            <div class="aggregate">
+              <span>Mean across 4 tasks</span>
+              <div class="aggregate-numbers">
+                <span>56.25%</span>
+                <i aria-hidden="true">→</i>
+                <strong>70.00%</strong>
+                <em>+13.75%</em>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="generalization" class="section-pad surface-light general">
+      <div class="section-head">
+        <h2>Generalization</h2>
+        <p class="lede">The policy trained on a larger synthetic dataset generalizes better to unseen real-world conditions than the policy trained on a smaller set of real demonstrations.</p>
+      </div>
+
+      <div class="ood-layout">
+        <div class="ood-player">
+          <div class="ood-player-header">
+            <h3>Ball kicking from unseen starts</h3>
+          </div>
+          <div class="ood-video-wrap">
+            <video controls loop playsinline muted preload="none" id="ood-video" aria-label="Spatial generalization in ball kicking"></video>
+          </div>
+          <div id="ood-selector" class="ood-selector" role="group" aria-label="Select a spatial generalization trial"></div>
+        </div>
+
+        <div class="ood-evidence">
+          <h3>Out-of-distribution success</h3>
+          <p class="ood-desc">GR00T-N1.7 was trained on either 100 real or 800 synthetic trajectories per task. Each policy was tested in 15 trials per condition.</p>
+
+          <table class="ood-table">
+            <caption class="sr">Successful real-world trials under distribution shift</caption>
+            <thead>
+              <tr>
+                <th scope="col">Test condition</th>
+                <th scope="col">Real-100</th>
+                <th scope="col">Sim-800</th>
+                <th scope="col">Gain</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">
+                  <span class="cond-title">Ball kicking</span>
+                  <small>Unseen robot and ball starting positions</small>
+                </th>
+                <td>
+                  <div class="cell-metric">
+                    <span class="cell-frac">5/15</span>
+                    <span class="cell-pct">33.3%</span>
+                    <span class="mini-bar"><i style="width:33.33%"></i></span>
+                  </div>
+                </td>
+                <td class="cell-strong">
+                  <div class="cell-metric">
+                    <span class="cell-frac">8/15</span>
+                    <span class="cell-pct">53.3%</span>
+                    <span class="mini-bar warm"><i style="width:53.33%"></i></span>
+                  </div>
+                </td>
+                <td class="cell-gain"><span>+20.0%</span></td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span class="cond-title">Water pouring</span>
+                  <small>Unseen tablecloth colors</small>
+                </th>
+                <td>
+                  <div class="cell-metric">
+                    <span class="cell-frac">6/15</span>
+                    <span class="cell-pct">40.0%</span>
+                    <span class="mini-bar"><i style="width:40.0%"></i></span>
+                  </div>
+                </td>
+                <td class="cell-strong">
+                  <div class="cell-metric">
+                    <span class="cell-frac">8/15</span>
+                    <span class="cell-pct">53.3%</span>
+                    <span class="mini-bar warm"><i style="width:53.33%"></i></span>
+                  </div>
+                </td>
+                <td class="cell-gain"><span>+13.3%</span></td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Total (30 trials)</th>
+                <td>11/30 <small>(36.7%)</small></td>
+                <td class="cell-strong">16/30 <small>(53.3%)</small></td>
+                <td class="cell-gain"><span>+16.7%</span></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand footer-brand" href="#top">
+        <span class="wordmark">One<span>Exo</span></span>
+      </a>
+      <div class="footer-links">
+        <a href="https://arxiv.org/abs/2612.10940" target="_blank" rel="noopener noreferrer">Research paper <span aria-hidden="true">↗</span></a>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
